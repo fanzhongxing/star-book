@@ -1,0 +1,6 @@
+{
+  "rules": [
+    { "rule": "enable", "page": "pages/book-content" },
+    { "rule": "disable", "page": "*" }
+  ]
+}

@@ -1,0 +1,51 @@
+<template>
+  <div class="page-wrapper comment-page">
+    <div class="page-container-white">
+      <text class="comment-title">{{ title }}</text>
+      <div class="text-line">
+        <textarea class="textarea" placeholder="发表评论" onchange="changeComment"></textarea>
+      </div>
+      <div class="btn-line">
+        <text class="publish-btn" onclick="onBtnClick">发布</text>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+export default {
+  public: {
+    title: '',
+    id: ''
+  },
+  private: {
+    comment: ''
+  },
+  onInit() {
+    console.log(this.title, this.id)
+  },
+  /* -------------------SelfCustomEvent------------------ */
+  changeComment(param) {
+    this.comment = param.value
+  },
+  onBtnClick() {
+    // 发送comment到后台
+    console.log(this.comment)
+    // 评论成功后，跳转回原来页面
+    router.back()
+  }
+}
+</script>
+
+<style lang="less">
+@import '../../assets/styles/index.less';
+.comment-title {
+  font-size: 9 * @size-factor;
+  color: @text-black;
+  font-weight: bold;
+  padding: @gap-4;
+}
+.g22kjdgy{
+    color: #ffffff;
+  }
+</style>
